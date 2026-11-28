@@ -58,29 +58,50 @@ export async function POST(request: Request) {
   try {
     const rawToken = await prisma.$transaction(
       async (tx) => {
-        // Serializa o bootstrap na organização canônica e evita duas execuções simultâneas.
         const organizations = await tx.$queryRaw<Array<{ id: string }>>`
           SELECT "id" FROM "organizations"
           WHERE "slug" = ${ORGANIZATION_SLUG}
           FOR UPDATE
         `;
         const organization = organizations[0];
-        if (!organization) {
-          throw new Error("BOOTSTRAP_ORGANIZATION_NOT_FOUND");
-        }
+        if (!organization) throw new Error("BOOTSTRAP_ORGANIZATION_NOT_FOUND");
 
         const existingUser = await tx.user.findUnique({
           where: { email: OWNER_EMAIL },
           select: { id: true },
         });
+
+        if (existingUser) {
+          const ownerMembership = await tx.organizationMember.findFirst({
+            where: {
+              organizationId: organization.id,
+              userId: existingUser.id,
+              role: "OWNER",
+              status: "ATIVO",
+            },
+            select: { id: true },
+          });
+          const pendingFirstAccess = await tx.accountToken.findFirst({
+            where: {
+              userId: existingUser.id,
+              type: "FIRST_ACCESS",
+              usedAt: null,
+            },
+            select: { id: true },
+          });
+
+          // Permite recuperar o convite perdido, mas nunca reinicia uma conta já ativada.
+          if (!ownerMembership || !pendingFirstAccess) {
+            throw new Error("BOOTSTRAP_ALREADY_USED");
+          }
+          return issueAccountToken(existingUser.id, "FIRST_ACCESS", tx);
+        }
+
         const organizationMembers = await tx.organizationMember.count({
           where: { organizationId: organization.id },
         });
-        if (existingUser || organizationMembers > 0) {
-          throw new Error("BOOTSTRAP_ALREADY_USED");
-        }
+        if (organizationMembers > 0) throw new Error("BOOTSTRAP_ALREADY_USED");
 
-        // A senha inicial é aleatória e desconhecida; o titular define a própria senha no link.
         const unusablePassword = randomBytes(48).toString("base64url");
         const user = await tx.user.create({
           data: {
@@ -105,25 +126,20 @@ export async function POST(request: Request) {
     );
 
     const activationUrl = new URL("/primeiro-acesso", request.url);
-    activationUrl.searchParams.set("token", rawToken);
+    activationUrl.searchParams.set("t", rawToken);
     return NextResponse.redirect(activationUrl, 303);
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     if (message === "BOOTSTRAP_ALREADY_USED") {
       return NextResponse.json(
-        { error: "A ativação inicial já foi utilizada ou a organização já possui membros." },
+        { error: "A conta já foi ativada ou o provisionamento inicial já foi utilizado." },
         { status: 409 }
       );
     }
     if (message === "BOOTSTRAP_ORGANIZATION_NOT_FOUND") {
       return NextResponse.json({ error: "Organização principal não encontrada." }, { status: 404 });
     }
-    if (
-      error &&
-      typeof error === "object" &&
-      "code" in error &&
-      error.code === "P2034"
-    ) {
+    if (error && typeof error === "object" && "code" in error && error.code === "P2034") {
       return NextResponse.json(
         { error: "Conflito ao ativar a conta. Atualize a página e tente novamente." },
         { status: 409 }

@@ -14,7 +14,8 @@ import type { ActionResult } from "@/lib/types";
 export function FirstAccessForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const token = params.get("t") ?? "";
+  // Aceita ambos os nomes para manter compatibilidade com convites já emitidos.
+  const token = params.get("t") ?? params.get("token") ?? "";
 
   const [state, formAction, pending] = useActionState(
     async (_prev: ActionResult, formData: FormData) => {
