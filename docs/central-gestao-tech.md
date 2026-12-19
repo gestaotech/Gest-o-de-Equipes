@@ -1,0 +1,4 @@
+# Integração com Central de Controle
+Produto: gt_gestao_equipes. A Central precisa cadastrar o ID real da organização (organization.id).
+Configuração server-side e independente por ambiente: CENTRAL_ACCESS_ENABLED=true, CENTRAL_ACCESS_URL=https://<central-preview>, CENTRAL_ACCESS_TOKEN=<segredo do produto>. Se necessário use CENTRAL_ACCESS_BYPASS_SECRET apenas no Preview protegido. Quando habilitado, cada acesso operacional consulta a Central sem cache; falha ou tenant não cadastrado = acesso negado. A liberação não altera as regras de permissões/assinaturas locais. Mantenha desativado até homologar TODOS os tenants existentes.
+Não há exclusão ou alteração de dados pela integração. Cadastro/login e recuperação de identidade continuam administrados nativamente; novas organizações precisam ser vinculadas na Central. Testar acesso de usuários já logados, operações, URLs públicas e recuperação de acesso antes de publicar.
