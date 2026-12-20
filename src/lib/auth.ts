@@ -1,4 +1,5 @@
 import "server-only";
+import { centralAccessAllowed } from "@/lib/central-access";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
@@ -212,6 +213,7 @@ export async function getActiveOrg(session: SessionPayload): Promise<ActiveOrg |
       orderBy: { joinedAt: "asc" },
     });
     if (!first) return null;
+    if (!(await centralAccessAllowed(first.organization.id))) throw new AppError('FORBIDDEN','Acesso bloqueado pela Central Gestão Tech.',403);
     return {
       id: first.organization.id,
       name: first.organization.name,
@@ -221,6 +223,7 @@ export async function getActiveOrg(session: SessionPayload): Promise<ActiveOrg |
     };
   }
 
+  if (!(await centralAccessAllowed(membership.organization.id))) throw new AppError('FORBIDDEN','Acesso bloqueado pela Central Gestão Tech.',403);
   return {
     id: membership.organization.id,
     name: membership.organization.name,
