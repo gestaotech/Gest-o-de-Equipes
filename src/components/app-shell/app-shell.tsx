@@ -112,7 +112,7 @@ export function AppShell({
   const visibleNav = NAV.filter((n) => !n.perm || permits(org.role as RoleName, n.perm));
 
   const nav = (
-    <nav className="flex flex-1 flex-col gap-0.5 px-3">
+    <nav className="gt-workspace-nav flex flex-1 flex-col gap-0.5 px-3 py-3">
       {visibleNav.map((item, index) => {
         const showGroup =
           item.group &&
@@ -120,13 +120,14 @@ export function AppShell({
         return (
           <React.Fragment key={item.href}>
             {showGroup ? (
-              <div className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+              <div className="gt-nav-label px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70">
                 {item.group}
               </div>
             ) : null}
             <Link
               href={item.href}
               onClick={() => setOpen(false)}
+              aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 isActive(item.href)

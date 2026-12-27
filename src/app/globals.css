@@ -2,25 +2,25 @@
 
 @theme {
   /* Escala de azul (primária) */
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-300: #93c5fd;
-  --color-blue-400: #60a5fa;
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
-  --color-blue-800: #1e40af;
-  --color-blue-900: #1e3a8a;
-  --color-blue-950: #172554;
+  --color-blue-50: #f2f7fd;
+  --color-blue-100: #e5f0fc;
+  --color-blue-200: #bdd8f4;
+  --color-blue-300: #85b6e7;
+  --color-blue-400: #579ae2;
+  --color-blue-500: #1767be;
+  --color-blue-600: #1464bf;
+  --color-blue-700: #1055a2;
+  --color-blue-800: #173e63;
+  --color-blue-900: #102d49;
+  --color-blue-950: #0b2137;
 
   /* Extras utilitárias */
-  --radius: 0.625rem;
-  --radius-sm: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius: 12px;
+  --radius-sm: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
 
-  --font-sans: var(--font-inter);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   /* Tokens semânticos (shadcn-style) */
   --color-background: var(--background);
@@ -47,27 +47,27 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #f3f6fa;
+  --foreground: #172335;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #172335;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #2563eb;
+  --popover-foreground: #172335;
+  --primary: #1464bf;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #eff6ff;
-  --accent-foreground: #1e40af;
-  --destructive: #dc2626;
+  --secondary: #eef3f8;
+  --secondary-foreground: #445469;
+  --muted: #eef3f8;
+  --muted-foreground: #607086;
+  --accent: #e5f0fc;
+  --accent-foreground: #1055a2;
+  --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
+  --border: #e1e8f0;
   --input: #cbd5e1;
-  --ring: #3b82f6;
-  --success: #16a34a;
-  --warning: #f59e0b;
+  --ring: #1464bf;
+  --success: #137a3c;
+  --warning: #8a5a00;
 }
 
 @layer base {
@@ -92,4 +92,14 @@
   .page-container {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
+}
+/* GT-TEC-002 — menu do GT Frota. Preserva estrutura e permissões. */
+@media screen {
+  .gt-workspace-nav { background: #112d49; color: #dbe7f6; border-radius: 0; }
+  .gt-workspace-nav a { color: #dbe7f6; min-height: 44px; border-radius: 8px; }
+  .gt-workspace-nav a svg { color: inherit; }
+  .gt-workspace-nav a:hover { background: #234462; color: #fff; }
+  .gt-workspace-nav a[aria-current="page"] { background: #244a70; color: #fff; font-weight: 700; box-shadow: inset 3px 0 #75baff; }
+  .gt-workspace-nav a:focus-visible { outline: 3px solid #75baff; outline-offset: 1px; }
+  .gt-workspace-nav > p, .gt-workspace-nav .gt-nav-label { color: #dbe7f6; }
 }
