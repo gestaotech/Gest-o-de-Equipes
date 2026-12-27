@@ -56,7 +56,7 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { n: "01", t: "Crie sua empresa", d: "Cadastre-se e configure sua organização em segundos." },
+  { n: "01", t: "Solicite a contratação", d: "Converse com a Gestão Tech para autorizar e configurar sua organização." },
   { n: "02", t: "Monte o time", d: "Adicione colaboradores, departamentos e equipes." },
   { n: "03", t: "Planeje o trabalho", d: "Crie projetos, tarefas e metas com prazos." },
   { n: "04", t: "Acompanhe tudo", d: "Dashboard em tempo real, agenda e comunicações." },
@@ -104,7 +104,7 @@ const TESTIMONIALS = [
 ];
 
 const USE_CASES = [
-  { icon: Rocket, title: "Onboarding rápido", desc: "Cadastre sua organização, adicione colaboradores e comece a operar em minutos." },
+  { icon: Rocket, title: "Onboarding rápido", desc: "Após a autorização da sua empresa, adicione colaboradores e comece a operar." },
   { icon: BarChart3, title: "Acompanhamento de performance", desc: "Veja indicadores de produtividade, tarefas concluídas e metas atingidas em tempo real." },
   { icon: Globe, title: "Multi-organizações", desc: "Uma conta, múltiplas organizações. Gerencie diferentes empresas ou departamentos com isolamento total de dados." },
   { icon: Lock, title: "Controle de acesso granular", desc: "Defina quem pode ver e editar cada recurso com base em papéis (OWNER, ADMIN, MANAGER, LEADER, MEMBER)." },
@@ -317,7 +317,7 @@ function HowItWorks() {
       <div className="page-container">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold text-blue-600">Como funciona</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Do zero ao time produtivo em minutos</h2>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Da contratação ao time organizado</h2>
         </div>
         <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
