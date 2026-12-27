@@ -55,7 +55,7 @@ export function FirstAccessForm() {
       <CardHeader>
         <CardTitle>Primeiro acesso</CardTitle>
         <p className="text-sm text-muted-foreground">
-          Crie a senha da sua conta para começar a usar o TeamFlow.
+          Crie sua senha com ao menos 8 caracteres, incluindo letra e número. O convite é de uso único e válido por 24 horas.
         </p>
       </CardHeader>
       <CardContent>
@@ -63,11 +63,11 @@ export function FirstAccessForm() {
           <input type="hidden" name="token" value={token} />
           <div>
             <Label htmlFor="password">Nova senha</Label>
-            <Input id="password" name="password" type="password" required minLength={6} autoComplete="new-password" />
+            <Input id="password" name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" />
           </div>
           <div>
             <Label htmlFor="confirm">Confirme a senha</Label>
-            <Input id="confirm" name="confirm" type="password" required minLength={6} autoComplete="new-password" />
+            <Input id="confirm" name="confirm" type="password" required minLength={8} maxLength={72} autoComplete="new-password" />
           </div>
           {state.error && (
             <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">

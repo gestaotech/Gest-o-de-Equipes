@@ -66,7 +66,7 @@ describe("consumeAccountToken", () => {
 
     expect(res).toEqual({ userId: "user-1" });
     expect(table.updateMany).toHaveBeenCalledWith({
-      where: { id: "t1", usedAt: null },
+      where: { id: "t1", usedAt: null, expiresAt: { gt: expect.any(Date) } },
       data: { usedAt: expect.any(Date) },
     });
   });

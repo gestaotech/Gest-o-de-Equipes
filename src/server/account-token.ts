@@ -65,7 +65,7 @@ export async function consumeAccountToken(
   }
   // Marcação condicional: garante uso único mesmo sob concorrência.
   const consumed = await client.accountToken.updateMany({
-    where: { id: token.id, usedAt: null },
+    where: { id: token.id, usedAt: null, expiresAt: { gt: new Date() } },
     data: { usedAt: new Date() },
   });
   if (consumed.count !== 1) {

@@ -37,7 +37,7 @@ export const resetSchema = z
 export const firstAccessSchema = z
   .object({
     token: z.string().min(1, "Link inválido."),
-    password: pass,
+    password: z.string().min(8, "A senha deve ter pelo menos 8 caracteres.").max(72).regex(/[A-Za-zÀ-ÿ]/, "Inclua pelo menos uma letra.").regex(/[0-9]/, "Inclua pelo menos um número."),
     confirm: z.string(),
   })
   .refine((d) => d.password === d.confirm, {

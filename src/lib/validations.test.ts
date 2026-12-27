@@ -149,8 +149,8 @@ describe("firstAccessSchema", () => {
   it("aceita token + senha confirmada", () => {
     const res = firstAccessSchema.safeParse({
       token: "abc",
-      password: "minha-senha",
-      confirm: "minha-senha",
+      password: "minha-senha123",
+      confirm: "minha-senha123",
     });
     expect(res.success).toBe(true);
   });
@@ -158,7 +158,7 @@ describe("firstAccessSchema", () => {
   it("rejeita confirmação divergente", () => {
     const res = firstAccessSchema.safeParse({
       token: "abc",
-      password: "minha-senha",
+      password: "minha-senha123",
       confirm: "outra",
     });
     expect(res.success).toBe(false);
@@ -173,11 +173,17 @@ describe("firstAccessSchema", () => {
     expect(res.success).toBe(false);
   });
 
+  it("rejeita senha sem números ou com menos de 8 caracteres", () => {
+    for (const password of ["semnumeros", "abc1234"]) {
+      expect(firstAccessSchema.safeParse({ token: "abc", password, confirm: password }).success).toBe(false);
+    }
+  });
+
   it("rejeita token vazio", () => {
     const res = firstAccessSchema.safeParse({
       token: "",
-      password: "minha-senha",
-      confirm: "minha-senha",
+      password: "minha-senha123",
+      confirm: "minha-senha123",
     });
     expect(res.success).toBe(false);
   });
